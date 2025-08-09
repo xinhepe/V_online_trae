@@ -101,6 +101,13 @@ const generalLimiter = createRateLimiter({
   prefix: 'rl:general:'
 });
 
+// 严格速率限制
+const strictLimiter = createRateLimiter({
+  windowMs: 15 * 60 * 1000, // 15分钟
+  max: 10, // 每15分钟10个请求
+  prefix: 'rl:general:'
+});
+
 // 认证相关的严格限制
 const authLimiter = createRateLimiter({
   windowMs: 15 * 60 * 1000, // 15分钟
@@ -187,6 +194,44 @@ const convertLimiter = createRateLimiter({
   }
 });
 
+// 项目创建限制
+const projectCreateLimiter = createRateLimiter({
+  windowMs: 60 * 60 * 1000, // 1小时
+  max: (req) => {
+    if (req.user?.is_member) {
+      return 20; // 会员用户每小时20个项目
+    }
+    return 5; // 免费用户每小时5个项目
+  },
+  prefix: 'rl:project:',
+  message: {
+    success: false,
+    error: {
+      message: 'Project creation quota exceeded, please try again later',
+      code: 'PROJECT_CREATE_QUOTA_EXCEEDED'
+    }
+  }
+});
+
+// 文件创建限制
+const fileCreateLimiter = createRateLimiter({
+  windowMs: 60 * 60 * 1000, // 1小时
+  max: (req) => {
+    if (req.user?.is_member) {
+      return 100; // 会员用户每小时100个文件
+    }
+    return 30; // 免费用户每小时30个文件
+  },
+  prefix: 'rl:file:',
+  message: {
+    success: false,
+    error: {
+      message: 'File creation quota exceeded, please try again later',
+      code: 'FILE_CREATE_QUOTA_EXCEEDED'
+    }
+  }
+});
+
 // IP白名单检查
 function createIPWhitelist(whitelist = []) {
   return (req, res, next) => {
@@ -240,11 +285,14 @@ function createDynamicLimiter(baseOptions = {}) {
 
 module.exports = {
   generalLimiter,
+  strictLimiter,
   authLimiter,
   aiLimiter,
   compileLimiter,
   uploadLimiter,
   convertLimiter,
+  projectCreateLimiter,
+  fileCreateLimiter,
   createRateLimiter,
   createIPWhitelist,
   createDynamicLimiter,

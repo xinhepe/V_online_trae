@@ -8,19 +8,12 @@ require('dotenv').config();
 const { initDatabase } = require('./database/init');
 const { initRedis } = require('./services/redis');
 const logger = require('./utils/logger');
-const errorHandler = require('./middleware/errorHandler');
+const { errorHandler } = require('./middleware/errorHandler');
 const rateLimiter = require('./middleware/rateLimiter');
 
 // 导入路由
-const authRoutes = require('./routes/auth');
-const userRoutes = require('./routes/user');
-const projectRoutes = require('./routes/project');
-const fileRoutes = require('./routes/file');
-const compileRoutes = require('./routes/compile');
-const aiRoutes = require('./routes/ai');
-const convertRoutes = require('./routes/convert');
-const waveformRoutes = require('./routes/waveform');
-const paymentRoutes = require('./routes/payment');
+const apiRoutes = require('./routes/index');
+const { generalLimiter } = require('./middleware/rateLimiter');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -55,8 +48,8 @@ app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 // 静态文件服务
 app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
 
-// 速率限制
-app.use(rateLimiter);
+// 全局速率限制
+app.use(generalLimiter);
 
 // 健康检查
 app.get('/health', (req, res) => {
@@ -69,15 +62,7 @@ app.get('/health', (req, res) => {
 });
 
 // API路由
-app.use('/api/auth', authRoutes);
-app.use('/api/users', userRoutes);
-app.use('/api/projects', projectRoutes);
-app.use('/api/files', fileRoutes);
-app.use('/api/compile', compileRoutes);
-app.use('/api/ai', aiRoutes);
-app.use('/api/convert', convertRoutes);
-app.use('/api/waveform', waveformRoutes);
-app.use('/api/payment', paymentRoutes);
+app.use('/api', apiRoutes);
 
 // 404处理
 app.use('*', (req, res) => {

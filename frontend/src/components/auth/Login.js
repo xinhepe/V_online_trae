@@ -89,9 +89,17 @@ const Login = () => {
 
     setLoading(true);
     try {
-      await login(formData.email, formData.password);
-      showSuccess('登录成功！');
-      navigate(from, { replace: true });
+      const result = await login({
+        email: formData.email,
+        password: formData.password
+      });
+      
+      if (result.success) {
+        showSuccess('登录成功！');
+        navigate(from, { replace: true });
+      } else {
+        showError(result.error || '登录失败，请检查您的凭据');
+      }
     } catch (error) {
       showError(error.message || '登录失败，请检查您的凭据');
     } finally {

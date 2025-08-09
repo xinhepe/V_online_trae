@@ -50,18 +50,34 @@ async function initRedis() {
       isConnected = false;
     });
     
-    await client.connect();
+    // 添加连接超时
+    const connectPromise = client.connect();
+    const timeoutPromise = new Promise((_, reject) => {
+      setTimeout(() => reject(new Error('Redis connection timeout')), 5000);
+    });
+    
+    await Promise.race([connectPromise, timeoutPromise]);
     logger.info('Redis initialized successfully');
   } catch (error) {
-    logger.error('Failed to initialize Redis:', error);
-    throw error;
+    logger.warn('Failed to initialize Redis, continuing without Redis:', error.message);
+    if (client) {
+      try {
+        await client.disconnect();
+      } catch (disconnectError) {
+        // 忽略断开连接时的错误
+      }
+    }
+    client = null;
+    isConnected = false;
+    // 不抛出错误，允许应用继续运行
   }
 }
 
 // 获取Redis客户端
 function getRedisClient() {
   if (!client || !isConnected) {
-    throw new Error('Redis client not initialized or not connected');
+    logger.warn('Redis client not available, returning null');
+    return null;
   }
   return client;
 }

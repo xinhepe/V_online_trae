@@ -298,6 +298,64 @@ const incrementAIQuota = async (userId) => {
   }
 };
 
+// 检查文件权限中间件
+const checkFilePermission = async (req, res, next) => {
+  try {
+    if (!req.user) {
+      return next(new AppError('Authentication required', 401, 'AUTH_REQUIRED'));
+    }
+    
+    const fileId = req.params.fileId;
+    
+    if (!fileId) {
+      return next(new AppError('File ID required', 400, 'FILE_ID_REQUIRED'));
+    }
+    
+    const db = getDatabase();
+    const sql = `
+      SELECT f.project_id, p.user_id, p.is_public
+      FROM files f
+      JOIN projects p ON f.project_id = p.id
+      WHERE f.id = ?
+    `;
+    
+    db.get(sql, [fileId], (err, result) => {
+      if (err) {
+        return next(err);
+      }
+      
+      if (!result) {
+        return next(new AppError('File not found', 404, 'FILE_NOT_FOUND'));
+      }
+      
+      // 项目所有者有权限
+      if (result.user_id === req.user.id) {
+        return next();
+      }
+      
+      // 公开项目允许读取
+      if (result.is_public && req.method === 'GET') {
+        return next();
+      }
+      
+      // 管理员有权限
+      if (req.user.role === 'admin') {
+        return next();
+      }
+      
+      logger.logSecurity('UNAUTHORIZED_FILE_ACCESS', req.user.id, {
+        fileId,
+        projectId: result.project_id,
+        projectOwnerId: result.user_id
+      });
+      
+      return next(new AppError('Access denied', 403, 'ACCESS_DENIED'));
+     });
+   } catch (error) {
+     next(error);
+   }
+ };
+
 module.exports = {
   generateToken,
   verifyToken,
@@ -306,6 +364,7 @@ module.exports = {
   requireRole,
   requireMembership,
   requireProjectOwner,
+  checkFilePermission,
   checkAIQuota,
   incrementAIQuota,
   getUserById,
