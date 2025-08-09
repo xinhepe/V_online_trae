@@ -1,0 +1,372 @@
+/* 全局样式 */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Roboto', 'Helvetica', 'Arial', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f5f5f5;
+}
+
+.App {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 代码编辑器样式 */
+.code-editor {
+  height: 100%;
+  width: 100%;
+}
+
+.code-editor .monaco-editor {
+  border-radius: 8px;
+}
+
+/* 波形查看器样式 */
+.waveform-viewer {
+  height: 100%;
+  width: 100%;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.waveform-canvas {
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+/* 文件树样式 */
+.file-tree {
+  background: white;
+  border-radius: 8px;
+  padding: 16px;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.file-tree-item {
+  display: flex;
+  align-items: center;
+  padding: 4px 8px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+
+.file-tree-item:hover {
+  background-color: #f0f0f0;
+}
+
+.file-tree-item.selected {
+  background-color: #e3f2fd;
+  color: #1976d2;
+}
+
+.file-tree-item .icon {
+  margin-right: 8px;
+  font-size: 16px;
+}
+
+.file-tree-item .name {
+  flex: 1;
+  font-size: 14px;
+}
+
+/* 终端样式 */
+.terminal {
+  background: #1e1e1e;
+  color: #d4d4d4;
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+  padding: 16px;
+  border-radius: 8px;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.terminal .line {
+  margin-bottom: 4px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.terminal .error {
+  color: #f44336;
+}
+
+.terminal .warning {
+  color: #ff9800;
+}
+
+.terminal .success {
+  color: #4caf50;
+}
+
+.terminal .info {
+  color: #2196f3;
+}
+
+/* 加载动画 */
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #1976d2;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* 错误页面样式 */
+.error-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+  padding: 20px;
+}
+
+.error-page h1 {
+  font-size: 6rem;
+  margin: 0;
+  color: #1976d2;
+}
+
+.error-page h2 {
+  font-size: 2rem;
+  margin: 20px 0;
+  color: #333;
+}
+
+.error-page p {
+  font-size: 1.2rem;
+  color: #666;
+  margin-bottom: 30px;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .App {
+    font-size: 14px;
+  }
+  
+  .error-page h1 {
+    font-size: 4rem;
+  }
+  
+  .error-page h2 {
+    font-size: 1.5rem;
+  }
+  
+  .error-page p {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .error-page h1 {
+    font-size: 3rem;
+  }
+  
+  .error-page h2 {
+    font-size: 1.2rem;
+  }
+  
+  .error-page p {
+    font-size: 0.9rem;
+  }
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* 工具提示样式 */
+.tooltip {
+  position: relative;
+  display: inline-block;
+}
+
+.tooltip .tooltiptext {
+  visibility: hidden;
+  width: 200px;
+  background-color: #333;
+  color: #fff;
+  text-align: center;
+  border-radius: 6px;
+  padding: 8px;
+  position: absolute;
+  z-index: 1;
+  bottom: 125%;
+  left: 50%;
+  margin-left: -100px;
+  opacity: 0;
+  transition: opacity 0.3s;
+  font-size: 12px;
+}
+
+.tooltip .tooltiptext::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -5px;
+  border-width: 5px;
+  border-style: solid;
+  border-color: #333 transparent transparent transparent;
+}
+
+.tooltip:hover .tooltiptext {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* 代码高亮样式 */
+.code-highlight {
+  background: #f8f8f8;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  padding: 12px;
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-x: auto;
+}
+
+.code-highlight .keyword {
+  color: #0000ff;
+  font-weight: bold;
+}
+
+.code-highlight .string {
+  color: #008000;
+}
+
+.code-highlight .comment {
+  color: #808080;
+  font-style: italic;
+}
+
+.code-highlight .number {
+  color: #ff0000;
+}
+
+/* 拖拽样式 */
+.dragging {
+  opacity: 0.5;
+}
+
+.drop-zone {
+  border: 2px dashed #ccc;
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+  transition: border-color 0.3s;
+}
+
+.drop-zone.active {
+  border-color: #1976d2;
+  background-color: #e3f2fd;
+}
+
+/* 动画效果 */
+.fade-in {
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slide-in {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* 打印样式 */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  .App {
+    background: white;
+  }
+  
+  .code-highlight {
+    border: 1px solid #000;
+  }
+}
+
+/* 高对比度模式 */
+@media (prefers-contrast: high) {
+  .App {
+    background: white;
+    color: black;
+  }
+  
+  .file-tree-item:hover {
+    background-color: #000;
+    color: #fff;
+  }
+}
+
+/* 减少动画模式 */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

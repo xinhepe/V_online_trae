@@ -1,0 +1,79 @@
+version: '3.8'
+
+services:
+  # 前端服务
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - VITE_API_BASE_URL=http://localhost:3001
+    depends_on:
+      - backend
+    networks:
+      - v-online-network
+
+  # 后端API服务
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      - DATABASE_PATH=/app/data/database.sqlite
+      - REDIS_URL=redis://redis:6379
+      - JWT_SECRET=your-jwt-secret-key
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY}
+      - DOCKER_HOST=unix:///var/run/docker.sock
+    volumes:
+      - ./data:/app/data
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./backend/uploads:/app/uploads
+    depends_on:
+      - redis
+    networks:
+      - v-online-network
+
+  # Redis缓存和任务队列
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    networks:
+      - v-online-network
+
+  # 编译仿真服务容器（按需启动）
+  verilog-compiler:
+    build:
+      context: ./docker/verilog-env
+      dockerfile: Dockerfile
+    volumes:
+      - /tmp/v-online:/workspace
+    working_dir: /workspace
+    command: tail -f /dev/null
+    networks:
+      - v-online-network
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 512M
+        reservations:
+          cpus: '0.5'
+          memory: 256M
+
+volumes:
+  redis_data:
+
+networks:
+  v-online-network:
+    driver: bridge

@@ -1,0 +1,96 @@
+# https://www.robotstxt.org/robotstxt.html
+# V_online - 在线Verilog/VHDL开发平台
+
+# 允许所有搜索引擎爬虫访问
+User-agent: *
+Allow: /
+
+# 禁止访问的路径
+Disallow: /api/
+Disallow: /admin/
+Disallow: /user/
+Disallow: /projects/*/private
+Disallow: /editor/temp/
+Disallow: /simulation/results/
+Disallow: /waveform/data/
+
+# 允许访问的公共路径
+Allow: /
+Allow: /login
+Allow: /register
+Allow: /about
+Allow: /docs/
+Allow: /help/
+Allow: /conversion
+Allow: /public/
+
+# 特定搜索引擎配置
+# Google
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /user/
+Crawl-delay: 1
+
+# Bing
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /user/
+Crawl-delay: 2
+
+# Baidu
+User-agent: Baiduspider
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /user/
+Crawl-delay: 3
+
+# 360搜索
+User-agent: 360Spider
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /user/
+Crawl-delay: 2
+
+# 搜狗
+User-agent: Sogou
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /user/
+Crawl-delay: 3
+
+# 禁止某些爬虫
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
+# 站点地图位置
+Sitemap: https://v-online.com/sitemap.xml
+Sitemap: https://v-online.com/sitemap-docs.xml
+Sitemap: https://v-online.com/sitemap-help.xml
+
+# 爬取频率限制
+# 请求间隔（秒）
+Crawl-delay: 1
+
+# 访问时间限制（避免高峰期）
+# 建议在UTC时间02:00-06:00访问
+Request-rate: 1/10s
+Visit-time: 0200-0600
+
+# 主机配置
+Host: https://v-online.com

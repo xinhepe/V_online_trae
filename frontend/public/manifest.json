@@ -1,0 +1,149 @@
+{
+  "short_name": "V_online",
+  "name": "V_online - 在线Verilog/VHDL开发平台",
+  "description": "专业的在线硬件描述语言开发环境，支持Verilog和VHDL代码编辑、编译、仿真和波形查看",
+  "icons": [
+    {
+      "src": "favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    },
+    {
+      "src": "logo192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "logo512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#1976d2",
+  "background_color": "#ffffff",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "categories": [
+    "developer",
+    "productivity",
+    "education"
+  ],
+  "screenshots": [
+    {
+      "src": "screenshot-wide.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "V_online代码编辑器界面"
+    },
+    {
+      "src": "screenshot-narrow.png",
+      "sizes": "750x1334",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "V_online移动端界面"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "新建项目",
+      "short_name": "新建",
+      "description": "创建新的Verilog/VHDL项目",
+      "url": "/projects/new",
+      "icons": [
+        {
+          "src": "icon-new-project.png",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "我的项目",
+      "short_name": "项目",
+      "description": "查看和管理我的项目",
+      "url": "/projects",
+      "icons": [
+        {
+          "src": "icon-projects.png",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "代码转换",
+      "short_name": "转换",
+      "description": "Verilog和VHDL代码互转",
+      "url": "/conversion",
+      "icons": [
+        {
+          "src": "icon-conversion.png",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "AI助手",
+      "short_name": "AI",
+      "description": "智能代码分析和生成",
+      "url": "/ai",
+      "icons": [
+        {
+          "src": "icon-ai.png",
+          "sizes": "96x96"
+        }
+      ]
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false,
+  "edge_side_panel": {
+    "preferred_width": 400
+  },
+  "launch_handler": {
+    "client_mode": "navigate-existing"
+  },
+  "handle_links": "preferred",
+  "protocol_handlers": [
+    {
+      "protocol": "web+verilog",
+      "url": "/editor?file=%s"
+    },
+    {
+      "protocol": "web+vhdl",
+      "url": "/editor?file=%s"
+    }
+  ],
+  "file_handlers": [
+    {
+      "action": "/editor",
+      "accept": {
+        "text/verilog": [".v", ".vh", ".sv", ".svh"],
+        "text/vhdl": [".vhd", ".vhdl"]
+      }
+    }
+  ],
+  "share_target": {
+    "action": "/share",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url",
+      "files": [
+        {
+          "name": "files",
+          "accept": [
+            "text/verilog",
+            "text/vhdl",
+            "text/plain"
+          ]
+        }
+      ]
+    }
+  }
+}

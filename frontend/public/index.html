@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1976d2" />
+    <meta name="description" content="V_online - 专业的在线Verilog/VHDL开发平台，提供代码编辑、编译、仿真、波形查看等完整功能" />
+    <meta name="keywords" content="Verilog, VHDL, FPGA, 仿真, 综合, EDA, 在线IDE, 硬件设计" />
+    <meta name="author" content="V_online Team" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://v-online.com/" />
+    <meta property="og:title" content="V_online - 在线Verilog/VHDL开发平台" />
+    <meta property="og:description" content="专业的在线硬件描述语言开发环境，支持Verilog和VHDL" />
+    <meta property="og:image" content="%PUBLIC_URL%/og-image.png" />
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://v-online.com/" />
+    <meta property="twitter:title" content="V_online - 在线Verilog/VHDL开发平台" />
+    <meta property="twitter:description" content="专业的在线硬件描述语言开发环境，支持Verilog和VHDL" />
+    <meta property="twitter:image" content="%PUBLIC_URL%/twitter-image.png" />
+    
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+    
+    <!-- Manifest -->
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    
+    <!-- Preconnect to external domains -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    
+    <!-- Google Fonts -->
+    <link 
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;500&display=swap" 
+      rel="stylesheet" 
+    />
+    
+    <!-- Material Icons -->
+    <link 
+      href="https://fonts.googleapis.com/icon?family=Material+Icons" 
+      rel="stylesheet" 
+    />
+    
+    <!-- CSP Meta Tag -->
+    <meta 
+      http-equiv="Content-Security-Policy" 
+      content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' ws: wss:;"
+    />
+    
+    <title>V_online - 在线Verilog/VHDL开发平台</title>
+    
+    <!-- Loading styles -->
+    <style>
+      /* 初始加载样式 */
+      #initial-loader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        color: white;
+        font-family: 'Roboto', sans-serif;
+      }
+      
+      .loader-logo {
+        width: 80px;
+        height: 80px;
+        margin-bottom: 24px;
+        background: white;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        font-weight: bold;
+        color: #1976d2;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      }
+      
+      .loader-text {
+        font-size: 24px;
+        font-weight: 300;
+        margin-bottom: 32px;
+        text-align: center;
+      }
+      
+      .loader-spinner {
+        width: 40px;
+        height: 40px;
+        border: 3px solid rgba(255, 255, 255, 0.3);
+        border-top: 3px solid white;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+      
+      .loader-progress {
+        width: 200px;
+        height: 4px;
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 2px;
+        margin-top: 24px;
+        overflow: hidden;
+      }
+      
+      .loader-progress-bar {
+        height: 100%;
+        background: white;
+        border-radius: 2px;
+        animation: progress 2s ease-in-out infinite;
+      }
+      
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      
+      @keyframes progress {
+        0% { width: 0%; }
+        50% { width: 70%; }
+        100% { width: 100%; }
+      }
+      
+      /* 隐藏加载器 */
+      .loader-hidden {
+        opacity: 0;
+        transition: opacity 0.5s ease;
+        pointer-events: none;
+      }
+      
+      /* 错误状态 */
+      .loader-error {
+        background: linear-gradient(135deg, #d32f2f 0%, #c62828 100%);
+      }
+      
+      .error-message {
+        margin-top: 16px;
+        font-size: 14px;
+        text-align: center;
+        opacity: 0.9;
+      }
+      
+      /* 响应式设计 */
+      @media (max-width: 600px) {
+        .loader-logo {
+          width: 60px;
+          height: 60px;
+          font-size: 24px;
+        }
+        
+        .loader-text {
+          font-size: 20px;
+        }
+        
+        .loader-progress {
+          width: 150px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <noscript>
+      <div style="
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #f5f5f5;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Roboto', sans-serif;
+        text-align: center;
+        padding: 20px;
+      ">
+        <h1 style="color: #d32f2f; margin-bottom: 16px;">需要启用JavaScript</h1>
+        <p style="color: #666; font-size: 16px; line-height: 1.5;">
+          V_online需要JavaScript才能正常运行。<br>
+          请在浏览器设置中启用JavaScript，然后刷新页面。
+        </p>
+        <button 
+          onclick="location.reload()" 
+          style="
+            margin-top: 24px;
+            padding: 12px 24px;
+            background: #1976d2;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+          "
+        >
+          刷新页面
+        </button>
+      </div>
+    </noscript>
+    
+    <!-- 初始加载器 -->
+    <div id="initial-loader">
+      <div class="loader-logo">V</div>
+      <div class="loader-text">V_online</div>
+      <div class="loader-spinner"></div>
+      <div class="loader-progress">
+        <div class="loader-progress-bar"></div>
+      </div>
+    </div>
+    
+    <!-- React应用挂载点 -->
+    <div id="root"></div>
+    
+    <!-- 加载器控制脚本 -->
+    <script>
+      // 隐藏加载器
+      function hideLoader() {
+        const loader = document.getElementById('initial-loader');
+        if (loader) {
+          loader.classList.add('loader-hidden');
+          setTimeout(() => {
+            loader.style.display = 'none';
+          }, 500);
+        }
+      }
+      
+      // 显示错误状态
+      function showLoaderError(message) {
+        const loader = document.getElementById('initial-loader');
+        if (loader) {
+          loader.classList.add('loader-error');
+          const spinner = loader.querySelector('.loader-spinner');
+          const progress = loader.querySelector('.loader-progress');
+          if (spinner) spinner.style.display = 'none';
+          if (progress) progress.style.display = 'none';
+          
+          const errorDiv = document.createElement('div');
+          errorDiv.className = 'error-message';
+          errorDiv.textContent = message || '加载失败，请刷新页面重试';
+          loader.appendChild(errorDiv);
+        }
+      }
+      
+      // 监听应用加载完成
+      window.addEventListener('load', () => {
+        // 延迟隐藏加载器，确保React应用已渲染
+        setTimeout(hideLoader, 1000);
+      });
+      
+      // 监听错误
+      window.addEventListener('error', (event) => {
+        console.error('Application error:', event.error);
+        showLoaderError('应用加载出错');
+      });
+      
+      // 监听未处理的Promise拒绝
+      window.addEventListener('unhandledrejection', (event) => {
+        console.error('Unhandled promise rejection:', event.reason);
+        showLoaderError('网络连接出错');
+      });
+      
+      // 检测网络状态
+      if (!navigator.onLine) {
+        showLoaderError('网络连接不可用');
+      }
+      
+      window.addEventListener('online', () => {
+        location.reload();
+      });
+      
+      // 超时检测
+      setTimeout(() => {
+        const loader = document.getElementById('initial-loader');
+        if (loader && !loader.classList.contains('loader-hidden')) {
+          showLoaderError('加载超时，请检查网络连接');
+        }
+      }, 10000);
+    </script>
+    
+    <!-- 性能监控 -->
+    <script>
+      // 简单的性能监控
+      window.addEventListener('load', () => {
+        if ('performance' in window) {
+          const perfData = performance.getEntriesByType('navigation')[0];
+          if (perfData) {
+            console.log('Page load time:', perfData.loadEventEnd - perfData.fetchStart, 'ms');
+          }
+        }
+      });
+    </script>
+  </body>
+</html>
