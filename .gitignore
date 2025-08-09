@@ -40,6 +40,8 @@ Thumbs.db
 # Cache
 .cache/
 *.cache
+**/node_modules/.cache/
+**/.cache/
 
 # Debug
 debug.js
